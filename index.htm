@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>歡樂幼兒學習遊戲大廳 🎈</title>
+<style>
+    /* 基礎重置與活潑排版 */
+    body {
+        background-color: #E0F2FE; /* 活潑的粉藍色背景 */
+        color: #2C3E50;
+        font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        margin: 0;
+        display: flex;
+        min-height: 100dvh;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* 遊戲開始封面疊加層 */
+    #cover-screen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #BAE6FD;
+        background-image: radial-gradient(#FDE047 3px, transparent 3px);
+        background-size: 40px 40px;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 0.5s ease, pointer-events 0.5s;
+    }
+
+    #cover-title {
+        font-size: 64px;
+        color: #1E3A8A;
+        text-shadow: 4px 4px 0px #FFFFFF;
+        margin-bottom: 10px;
+        animation: bounce 2s infinite;
+    }
+
+    #cover-subtitle {
+        font-size: 24px;
+        color: #EA580C;
+        margin-bottom: 40px;
+        font-weight: bold;
+        background: white;
+        padding: 5px 20px;
+        border-radius: 20px;
+        box-shadow: 0 4px 0 #FED7AA;
+    }
+
+    #start-game-btn {
+        background-color: #FF8A65;
+        color: white;
+        font-size: 36px;
+        font-weight: bold;
+        padding: 20px 60px;
+        border: 5px solid #FFFFFF;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 10px 0px #D84315, 0 15px 20px rgba(0,0,0,0.2);
+        transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    #start-game-btn:hover {
+        background-color: #FF7043;
+    }
+
+    #start-game-btn:active {
+        transform: translateY(8px);
+        box-shadow: 0 2px 0px #D84315, 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    /* 左側選單區域 - 亮黃色童趣風 */
+    #sidebar {
+        width: 260px;
+        background-color: #FEF08A; /* 亮黃色 */
+        padding: 25px 20px;
+        box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        z-index: 10;
+        border-right: 5px dashed #FDE047;
+    }
+
+    #sidebar h2 {
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 20px;
+        color: #EA580C; /* 溫慢的深橘色 */
+        font-size: 26px;
+        text-shadow: 1px 1px 0px #fff;
+    }
+
+    .menu-btn {
+        background-color: #FFFFFF;
+        color: #4B5563;
+        border: 3px solid #FCD34D;
+        padding: 15px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 20px;
+        cursor: pointer;
+        text-align: left;
+        box-shadow: 0 4px 0px #FCD34D;
+        transition: transform 0.1s, background-color 0.2s;
+    }
+
+    .menu-btn:hover, .menu-btn.active {
+        background-color: #FF8A65; /* 亮眼橙紅色 */
+        color: white;
+        border-color: #FF7043;
+        box-shadow: 0 4px 0px #D84315;
+        transform: translateY(-2px);
+    }
+    .menu-btn:active {
+        transform: translateY(2px);
+        box-shadow: none;
+    }
+
+    /* 右側主要遊戲區域 */
+    #main-content {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        min-width: 0;
+        overflow-y: auto;
+        background-image: radial-gradient(#BAE6FD 2px, transparent 2px); /* 背景點綴可愛圓點 */
+        background-size: 30px 30px;
+    }
+
+    /* 頂部文字與按鈕區塊 */
+    #header {
+        text-align: center;
+        margin-top: 30px;
+        height: 160px;
+    }
+
+    h1 {
+        font-size: 46px;
+        color: #1E3A8A;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 0px #FFFFFF;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .action-btn {
+        border: none;
+        padding: 12px 35px;
+        font-size: 22px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        box-shadow: 0 5px 0px rgba(0,0,0,0.15);
+        transition: all 0.1s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* 語音按鈕 */
+    #play-btn {
+        background-color: #4ADE80; /* 活潑綠 */
+        color: white;
+        box-shadow: 0 5px 0px #22C55E;
+    }
+    #play-btn:hover { background-color: #22C55E; }
+    #play-btn:active { transform: translateY(5px); box-shadow: none; }
+
+    /* 全過關後顯示：前往其他類別 */
+    #next-btn {
+        display: none;
+        background-color: #38BDF8; /* 天空藍 */
+        color: white;
+        box-shadow: 0 5px 0px #0EA5E9;
+        font-size: 28px;
+        padding: 12px 40px;
+    }
+
+    #next-btn.visible {
+        display: flex;
+    }
+    #next-btn:hover { background-color: #0EA5E9; }
+    #next-btn:active { transform: translateY(5px); box-shadow: none; }
+
+    /* 遊戲互動區域 */
+    #game-area {
+        position: relative;
+        flex-grow: 1;
+        width: 100%;
+        max-width: 950px;
+    }
+
+    #tap-hint {
+        font-size: 18px;
+        color: #EA580C;
+        font-weight: bold;
+        margin: 0 0 10px;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 6px 16px;
+        border-radius: 20px;
+        display: none;
+    }
+
+    #tap-hint.visible {
+        display: inline-block;
+    }
+
+    /* 可拖曳的物品 - 放大圖片尺寸 */
+    .item {
+        font-size: 110px; /* 圖片顯著放大 */
+        position: absolute;
+        cursor: grab;
+        user-select: none;
+        touch-action: manipulation;
+        transition: transform 0.3s ease, opacity 0.3s ease, outline 0.2s ease;
+        filter: drop-shadow(0px 12px 12px rgba(0,0,0,0.15));
+        outline: 4px solid transparent;
+        outline-offset: 6px;
+        border-radius: 16px;
+    }
+
+    .item.selected {
+        outline-color: #22C55E;
+        transform: scale(1.12);
+        filter: drop-shadow(0px 12px 16px rgba(34, 197, 94, 0.45));
+    }
+
+    .item:active { cursor: grabbing; }
+    .item:not(.selected):active { transform: scale(1.08); }
+
+    /* 目的地 (籃子或房子) - 放大尺寸 */
+    #drop-zone {
+        font-size: 180px; /* 籃子放大 */
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 280px;
+        height: 240px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 5px dashed #0EA5E9;
+        border-radius: 30px;
+        background-color: rgba(255, 255, 255, 0.4);
+        transition: all 0.3s;
+        touch-action: manipulation;
+        cursor: pointer;
+    }
+
+    #drop-zone.drag-over,
+    #drop-zone.tap-ready {
+        border-color: #22C55E;
+        background-color: rgba(34, 197, 94, 0.2);
+        transform: translateX(-50%) scale(1.1);
+    }
+
+    /* 系統提示訊息 - 給予滿滿情緒價值的超大文字 */
+    #message {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 40px;
+        font-weight: bold;
+        opacity: 0;
+        transition: opacity 0.3s, transform 0.3s;
+        pointer-events: none;
+        text-shadow: 3px 3px 0px #FFFFFF;
+        white-space: nowrap;
+        text-align: center;
+        z-index: 20;
+    }
+   
+    /* 答對時噴灑彩帶特效的載體 */
+    .confetti {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background-color: #FFD700;
+        border-radius: 50%;
+        animation: fly 1s ease-out forwards;
+        pointer-events: none;
+    }
+
+    @keyframes fly {
+        0% { transform: translate(0, 0) scale(1); opacity: 1; }
+        100% { transform: translate(var(--x), var(--y)) scale(0.5); opacity: 0; }
+    }
+
+    @media (max-width: 768px) {
+        body {
+            flex-direction: column;
+            height: auto;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        #cover-title {
+            font-size: 36px;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #cover-subtitle {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        #start-game-btn {
+            font-size: 28px;
+            padding: 16px 40px;
+        }
+
+        #sidebar {
+            width: 100%;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 12px 10px;
+            border-right: none;
+            border-bottom: 5px dashed #FDE047;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        #sidebar h2 {
+            width: 100%;
+            margin-bottom: 4px;
+            font-size: 20px;
+        }
+
+        .menu-btn {
+            flex: 1 1 calc(33.33% - 8px);
+            min-width: 90px;
+            text-align: center;
+            padding: 12px 6px;
+            font-size: 14px;
+        }
+
+        #main-content {
+            min-height: 60vh;
+        }
+
+        #header {
+            margin-top: 16px;
+            height: auto;
+            padding: 0 12px 8px;
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 1.3;
+        }
+
+        #tap-hint {
+            font-size: 15px;
+        }
+
+        .button-group {
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            font-size: 18px;
+            padding: 10px 24px;
+        }
+
+        #next-btn {
+            font-size: 24px;
+            padding: 10px 32px;
+        }
+
+        #game-area {
+            min-height: 420px;
+            padding-bottom: 200px;
+        }
+
+        .item {
+            font-size: 72px;
+        }
+
+        #drop-zone {
+            font-size: 110px;
+            width: 200px;
+            height: 170px;
+            bottom: 16px;
+        }
+
+        #message {
+            font-size: 24px;
+            white-space: normal;
+            max-width: 92%;
+            top: 0;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .item {
+            font-size: 58px;
+        }
+
+        #game-area {
+            min-height: 380px;
+        }
+
+        .menu-btn {
+            font-size: 13px;
+            padding: 10px 4px;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <div id="cover-screen">
+        <div id="cover-title">🎈 歡樂學習智多星 🌟</div>
+        <div id="cover-subtitle">動動小手，一起來玩吧！</div>
+        <button id="start-game-btn" onclick="startGame()">開始遊戲 🚀</button>
+    </div>
+
+    <div id="sidebar">
+        <h2>🎈 遊戲大廳 🎈</h2>
+        <button class="menu-btn active" data-category="fruits" onclick="loadLevel('fruits', this)">🍓 水果類</button>
+        <button class="menu-btn" data-category="supplies" onclick="loadLevel('supplies', this)">🧼 日常用品類</button>
+        <button class="menu-btn" data-category="animals" onclick="loadLevel('animals', this)">🦁 動物類</button>
+    </div>
+
+    <div id="main-content">
+        <div id="header">
+            <h1 id="target-name">選擇左側關卡開始</h1>
+            <p id="tap-hint">👆 點選物品，再點籃子放進去</p>
+            <div class="button-group">
+                <button id="play-btn" class="action-btn">🔊 聽聽看</button>
+                <button id="next-btn" class="action-btn" title="玩其他類別">➔</button>
+            </div>
+        </div>
+
+        <div id="game-area">
+            <div id="message">正確！</div>
+            <div id="items-container"></div>
+            <div id="drop-zone"></div>
+        </div>
+    </div>
+
+<script>
+    // 遊戲資料庫
+    const gameData = {
+        fruits: {
+            targetIcon: '🧺', // 購物籃
+            items: [
+                { id: 'apple', zh: '蘋果', en: 'Apple', icon: '🍎' },
+                { id: 'banana', zh: '香蕉', en: 'Banana', icon: '🍌' },
+                { id: 'grape', zh: '葡萄', en: 'Grape', icon: '🍇' },
+                { id: 'watermelon', zh: '西瓜', en: 'Watermelon', icon: '🍉' }
+            ]
+        },
+        supplies: {
+            targetIcon: '🛒', // 購物車
+            items: [
+                { id: 'tissue', zh: '衛生紙', en: 'Toilet Paper', icon: '🧻' },
+                { id: 'soap', zh: '肥皂', en: 'Soap', icon: '🧼' },
+                { id: 'toothbrush', zh: '牙刷', en: 'Toothbrush', icon: '🪥' },
+                { id: 'cup', zh: '水杯', en: 'Cup', icon: '🥛' }
+            ]
+        },
+        animals: {
+            targetIcon: '🏡', // 動物小屋
+            items: [
+                { id: 'dog', zh: '小狗', en: 'Dog', icon: '🐶' },
+                { id: 'cat', zh: '小貓', en: 'Cat', icon: '🐱' },
+                { id: 'rabbit', zh: '兔子', en: 'Rabbit', icon: '🐰' },
+                { id: 'elephant', zh: '大象', en: 'Elephant', icon: '🐘' }
+            ]
+        }
+    };
+
+    const fixedPositions = [
+        { top: '10%', left: '10%' },
+        { top: '50%', left: '12%' },
+        { top: '48%', left: '72%' },
+        { top: '12%', left: '70%' }
+    ];
+
+    const successMessages = [
+        "哇！你超級棒！🎉",
+        "太厲害了吧！👍",
+        "幾霸昏！你做到了！🥳",
+        "天才小神童就是你！✨",
+        "太聰明了！好愛你喔！❤️"
+    ];
+
+    const failMessages = [
+        "沒關係，我們再試一次！💪",
+        "差一點點，你一定可以的！🧡",
+        "再找找看，加油！🔎",
+        "加油加油！下一次一定對！⭐"
+    ];
+
+    const successVoiceLines = [
+        "哇！你超級棒！",
+        "太厲害了吧！",
+        "幾霸昏！你做到了！",
+        "天才小神童就是你！",
+        "太聰明了！好愛你喔！"
+    ];
+
+    const failVoiceLines = [
+        "沒關係，我們再試一次！",
+        "差一點點，你一定可以的！",
+        "再找找看，加油！",
+        "加油加油！下一次一定對！"
+    ];
+
+    const categoryLabels = {
+        fruits: '水果類',
+        supplies: '日常用品類',
+        animals: '動物類'
+    };
+
+    let currentItems = [];
+    let currentTarget = null;
+    let currentCategoryKey = 'fruits';
+    let selectedItemId = null;
+    let isGameStarted = false;
+    let itemWasDragged = false;
+
+    const isTouchPreferred = window.matchMedia('(pointer: coarse)').matches;
+
+    const targetNameEl = document.getElementById('target-name');
+    const itemsContainer = document.getElementById('items-container');
+    const dropZone = document.getElementById('drop-zone');
+    const messageEl = document.getElementById('message');
+    const tapHintEl = document.getElementById('tap-hint');
+    const nextBtn = document.getElementById('next-btn');
+
+    function getItemPositions() {
+        if (window.innerWidth <= 768) {
+            return [
+                { top: '6%', left: '4%' },
+                { top: '38%', left: '6%' },
+                { top: '36%', left: '56%' },
+                { top: '6%', left: '54%' }
+            ];
+        }
+        return fixedPositions;
+    }
+
+    function updateTapHint() {
+        if (isGameStarted && isTouchPreferred) {
+            tapHintEl.classList.add('visible');
+        }
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            const positions = getItemPositions();
+            itemsContainer.querySelectorAll('.item').forEach((el, index) => {
+                if (positions[index]) {
+                    el.style.top = positions[index].top;
+                    el.style.left = positions[index].left;
+                }
+            });
+        }, 150);
+    });
+
+    function clearSelection() {
+        selectedItemId = null;
+        document.querySelectorAll('.item.selected').forEach(el => el.classList.remove('selected'));
+        dropZone.classList.remove('tap-ready');
+    }
+
+    function selectItem(itemId, el) {
+        if (el.style.display === 'none') return;
+        clearSelection();
+        selectedItemId = itemId;
+        el.classList.add('selected');
+        dropZone.classList.add('tap-ready');
+    }
+
+    // 封面「開始遊戲」被點擊時觸發的函式
+    function startGame() {
+        const cover = document.getElementById('cover-screen');
+        cover.style.opacity = '0';
+        cover.style.pointerEvents = 'none';
+        isGameStarted = true;
+        updateTapHint();
+        loadLevel('fruits', document.querySelector('.menu-btn'));
+    }
+
+    function speakText(text, rate = 0.9, onEnd) {
+        if (!text) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-TW';
+        utterance.rate = rate;
+        if (onEnd) utterance.onend = onEnd;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function playTargetVoice() {
+        if (!currentTarget) return;
+        speakText(currentTarget.zh);
+    }
+
+    function playFeedbackVoice(text) {
+        speakText(text, 0.95);
+    }
+
+    function hideNextCategoryBtn() {
+        nextBtn.classList.remove('visible');
+    }
+
+    function showNextCategoryBtn() {
+        nextBtn.classList.add('visible');
+    }
+
+    function getRemainingItems() {
+        return currentItems.filter(item => {
+            const el = document.getElementById(item.id);
+            return el && el.style.display !== 'none';
+        });
+    }
+
+    function showLevelComplete() {
+        hideMessage();
+        clearSelection();
+        currentTarget = null;
+        targetNameEl.textContent = '全過關囉！太強了！🏆';
+        tapHintEl.classList.remove('visible');
+        showNextCategoryBtn();
+        playFeedbackVoice('太厲害了！全部都答對了！');
+    }
+
+    function goToRandomOtherCategory() {
+        const otherKeys = Object.keys(gameData).filter(key => key !== currentCategoryKey);
+        const nextKey = otherKeys[Math.floor(Math.random() * otherKeys.length)];
+        const nextBtnEl = document.querySelector(`.menu-btn[data-category="${nextKey}"]`);
+        hideNextCategoryBtn();
+        loadLevel(nextKey, nextBtnEl, false);
+        speakText(`我們來玩${categoryLabels[nextKey]}吧！`, 0.95, () => {
+            setTimeout(playTargetVoice, 200);
+        });
+    }
+
+    // 切換關卡的主要函式
+    function loadLevel(categoryKey, btnElement, autoPlayVoice = true) {
+        document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
+        if (btnElement) btnElement.classList.add('active');
+
+        hideMessage();
+        clearSelection();
+        hideNextCategoryBtn();
+
+        currentCategoryKey = categoryKey;
+        const levelData = gameData[categoryKey];
+        currentItems = levelData.items;
+
+        dropZone.textContent = levelData.targetIcon;
+        itemsContainer.innerHTML = '';
+
+        const positions = getItemPositions();
+        const shuffledItems = [...currentItems].sort(() => 0.5 - Math.random());
+
+        shuffledItems.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'item';
+            div.draggable = !isTouchPreferred;
+            div.id = item.id;
+            div.textContent = item.icon;
+            div.setAttribute('role', 'button');
+            div.setAttribute('aria-label', item.zh);
+            div.style.top = positions[index].top;
+            div.style.left = positions[index].left;
+
+            div.addEventListener('dragstart', (e) => {
+                itemWasDragged = true;
+                e.dataTransfer.setData('text/plain', e.target.id);
+                setTimeout(() => {
+                    e.target.style.transform = 'scale(0.8)';
+                    e.target.style.opacity = '0.5';
+                }, 0);
+            });
+            div.addEventListener('dragend', (e) => {
+                e.target.style.transform = '';
+                e.target.style.opacity = '1';
+                setTimeout(() => { itemWasDragged = false; }, 50);
+            });
+
+            div.addEventListener('click', () => {
+                if (itemWasDragged) return;
+                selectItem(item.id, div);
+            });
+
+            itemsContainer.appendChild(div);
+        });
+
+        setNewTarget(autoPlayVoice);
+    }
+
+    // 隨機出題
+    function setNewTarget(autoPlayVoice = true) {
+        hideMessage();
+        clearSelection();
+
+        const remainingItems = getRemainingItems();
+
+        if (remainingItems.length === 0) {
+            showLevelComplete();
+            return;
+        }
+
+        const randomIndex = Math.floor(Math.random() * remainingItems.length);
+        currentTarget = remainingItems[randomIndex];
+        targetNameEl.textContent = `${currentTarget.zh} (${currentTarget.en})`;
+        updateTapHint();
+
+        if (isGameStarted && autoPlayVoice) {
+            setTimeout(playTargetVoice, 100);
+        }
+    }
+
+    nextBtn.addEventListener('click', goToRandomOtherCategory);
+   
+    // 手動按下喇叭按鈕
+    document.getElementById('play-btn').addEventListener('click', playTargetVoice);
+
+    // 放置區邏輯
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drag-over');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('drag-over');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        handleAnswer(e.dataTransfer.getData('text/plain'));
+    });
+
+    dropZone.addEventListener('click', () => {
+        if (!selectedItemId) {
+            if (isGameStarted && currentTarget) {
+                showMessage('先點選一個物品喔！👆', '#EA580C');
+            }
+            return;
+        }
+        handleAnswer(selectedItemId);
+    });
+
+    function handleAnswer(answerId) {
+        if (!currentTarget || !answerId) return;
+
+        if (answerId === currentTarget.id) {
+            const successIndex = Math.floor(Math.random() * successMessages.length);
+            showMessage(successMessages[successIndex], '#4CAF50');
+            playFeedbackVoice(successVoiceLines[successIndex]);
+            createConfettiEffect();
+            clearSelection();
+
+            const correctEl = document.getElementById(answerId);
+            if (correctEl) {
+                correctEl.classList.remove('selected');
+                correctEl.style.transform = 'scale(1.4)';
+                correctEl.style.opacity = '0';
+
+                setTimeout(() => {
+                    correctEl.style.display = 'none';
+                    const remaining = getRemainingItems();
+                    if (remaining.length === 0) {
+                        setTimeout(showLevelComplete, 1200);
+                    } else {
+                        setTimeout(setNewTarget, 1200);
+                    }
+                }, 300);
+            }
+        } else {
+            const failIndex = Math.floor(Math.random() * failMessages.length);
+            showMessage(failMessages[failIndex], '#FF5252');
+            playFeedbackVoice(failVoiceLines[failIndex]);
+            clearSelection();
+        }
+    }
+
+    // 顯示訊息輔助
+    function showMessage(text, color) {
+        messageEl.textContent = text;
+        messageEl.style.color = color;
+        messageEl.style.opacity = "1";
+        messageEl.style.transform = "translateX(-50%) scale(1.1)";
+    }
+
+    // 清除/隱藏訊息
+    function hideMessage() {
+        messageEl.style.opacity = "0";
+        messageEl.style.transform = "translateX(-50%) scale(1)";
+    }
+
+    // 繽紛彩帶特效生成器
+    function createConfettiEffect() {
+        const colors = ['#FF5722', '#FFEB3B', '#4CAF50', '#00BCD4', '#9C27B0', '#E91E63'];
+        for (let i = 0; i < 40; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.left = '50%';
+            confetti.style.bottom = '150px';
+           
+            const x = (Math.random() - 0.5) * 600 + 'px';
+            const y = (Math.random() - 0.8) * 400 + 'px';
+            confetti.style.setProperty('--x', x);
+            confetti.style.setProperty('--y', y);
+           
+            document.getElementById('game-area').appendChild(confetti);
+            setTimeout(() => confetti.remove(), 1000);
+        }
+    }
+
+    // 初始化準備資料，但先不發出聲音
+    loadLevel('fruits', document.querySelector('.menu-btn'));
+</script>
+</body>
+</html>
+</html>
